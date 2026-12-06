@@ -415,33 +415,42 @@ function escapeHtml(str) {
    reused for every project; content is injected on open.
 --------------------------------------------------------------------- */
 function setupProjectDetail() {
-  const allGrid = document.getElementById("allProjectsGrid");
-  const homeGrid = document.getElementById("projectGrid");
-  const grid = allGrid || homeGrid;
+  const grids = [
+    document.getElementById("allProjectsGrid"),
+    document.getElementById("projectGrid"),
+    document.getElementById("researchGrid"),
+  ].filter(Boolean);
 
-  if (!grid) return;
+  if (grids.length === 0) return;
 
-  function navigateToProject(card) {
-    if (!card || !card.dataset.projectId) return;
+  function navigateToCard(card) {
+    if (!card) return;
+    if (card.dataset.href) {
+      window.location.href = card.dataset.href;
+      return;
+    }
+    if (!card.dataset.projectId) return;
     const isHome = !document.getElementById("allProjectsGrid");
     const basePath = isHome ? "projects/" : "";
     window.location.href = basePath + card.dataset.projectId + ".html";
   }
 
-  grid.addEventListener("click", (e) => {
-    if (e.target.closest("[data-pd-stop]")) return;
-    const card = e.target.closest(".project-card");
-    if (!card) return;
-    navigateToProject(card);
-  });
+  grids.forEach((grid) => {
+    grid.addEventListener("click", (e) => {
+      if (e.target.closest("[data-pd-stop]")) return;
+      const card = e.target.closest(".project-card");
+      if (!card) return;
+      navigateToCard(card);
+    });
 
-  grid.addEventListener("keydown", (e) => {
-    if (e.key !== "Enter" && e.key !== " ") return;
-    if (e.target.closest("[data-pd-stop]")) return;
-    const card = e.target.closest(".project-card");
-    if (!card || e.target !== card) return;
-    e.preventDefault();
-    navigateToProject(card);
+    grid.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      if (e.target.closest("[data-pd-stop]")) return;
+      const card = e.target.closest(".project-card");
+      if (!card || e.target !== card) return;
+      e.preventDefault();
+      navigateToCard(card);
+    });
   });
 }
 

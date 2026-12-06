@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bicameral Networks Case Study — Arav Kataria</title>
+<meta name="description" content="Bicameral Networks: Hemispheric Depth Lateralization Across the Deep Learning Canon — research paper and code by Arav Kataria." />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../style.css" />
+
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("theme");
+      var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      if (theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    } catch (err) {
+      console.error("[portfolio] theme init failed:", err);
+    }
+  })();
+</script>
+</head>
+<body>
+
+  <!-- ============ INK-IN-WATER PAINT BACKGROUND ============ -->
+  <canvas id="paintCanvas" class="paint-canvas" aria-hidden="true"></canvas>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <a href="../index.html" class="brand">Arav<span class="brand-dot">.</span></a>
+    <ul class="topbar-nav">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../projects/index.html">Projects</a></li>
+      <li><a href="index.html" class="is-active">Research</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <div class="topbar-actions">
+      <a class="topbar-cta" href="https://github.com/Aravkataria/Bicameral-Network" target="_blank" rel="noopener">
+        <span>View GitHub</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+        <span class="theme-toggle-label label-light">Light</span>
+        <span class="theme-toggle-label label-dark">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <article class="section case-study-hero">
+      <div class="breadcrumb-nav">
+        <a href="index.html" class="breadcrumb-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Back to Research
+        </a>
+      </div>
+
+      <p class="section-label">01 / Preprint &middot; Zenodo 2026</p>
+      <h1 class="section-title" style="font-size: clamp(2.2rem, 5.5vw, 3.4rem); margin-bottom: 12px;">
+        Bicameral Networks
+      </h1>
+      <p class="hero-sub" style="font-size: 1.15rem; max-width: 700px; margin-bottom: 20px;">
+        Hemispheric Depth Lateralization Across the Deep Learning Canon.
+      </p>
+
+      <div class="cs-header-meta">
+        <span class="project-status" data-status="research">
+          <span class="project-status-dot"></span>Preprint &middot; Zenodo
+        </span>
+        <span class="project-visitors">2026</span>
+        <div class="project-tags">
+          <span>Deep Learning</span>
+          <span>PyTorch</span>
+          <span>Gradient Firewall</span>
+          <span>MLP / CNN / RNN / Transformer</span>
+        </div>
+      </div>
+
+      <div class="cs-hero-actions">
+        <a href="https://zenodo.org/records/24899146" target="_blank" rel="noopener" class="btn btn--primary btn--sm">
+          Read Paper (Zenodo)
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="https://github.com/Aravkataria/Bicameral-Network" target="_blank" rel="noopener" class="btn btn--ghost btn--sm">
+          View on GitHub
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <!-- Content Sections -->
+      <section class="cs-section">
+        <h2 class="cs-section-title">What It Is</h2>
+        <div class="cs-prose">
+          <p>
+            Bicameral Networks introduces functional depth lateralization across a single neural network backbone. By lateralizing model depth and insulating the partition boundary with a Digital Corpus Callosum gradient firewall, a single model houses both a Generative Producer (Chamber 1) and an Internal Judge (Chamber 2) within a single memory footprint.
+          </p>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2 class="cs-section-title">Why It Was Built</h2>
+        <div class="cs-prose">
+          <p>
+            Throughout deep learning history, housing both a Producer and an Internal Judge (Actor-Critic in RL, Generator-Discriminator in GANs, Drafter-Verifier in Speculative Decoding) demanded two separate neural networks—doubling parameter count and VRAM. Conversely, naive multi-task sharing introduces gradient interference and epistemic echo chambers where the model blindly agrees with its own errors.
+          </p>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2 class="cs-section-title">Architecture &amp; Gradient Firewall</h2>
+        <div class="pd-flow" style="max-width: 520px; margin: 24px auto;">
+          <div class="pd-flow-step">1. Depth Lateralization: Partition single backbone at split index L_split</div>
+          <div class="pd-flow-arrow" aria-hidden="true">↓</div>
+          <div class="pd-flow-step">2. Chamber 1 (Producer): Autoregressive / spatial / continuous synthesis</div>
+          <div class="pd-flow-arrow" aria-hidden="true">↓</div>
+          <div class="pd-flow-step">3. Callosal Gradient Firewall: Enforce stop_gradient across chamber boundary</div>
+          <div class="pd-flow-arrow" aria-hidden="true">↓</div>
+          <div class="pd-flow-step">4. Chamber 2 (Internal Judge): Unpolluted outlier, distortion, &amp; factual consistency auditing</div>
+          <div class="pd-flow-arrow" aria-hidden="true">↓</div>
+          <div class="pd-flow-step">5. 4-Pillar Canon Validation: Benchmarked across Dense, Spatial, Sequential, &amp; Attentional nets</div>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2 class="cs-section-title">Empirical Results Across Pillars</h2>
+        <ul class="cs-key-points">
+          <li><strong>Dense MLP (6-Layer Dense Net):</strong> Improved error calibration (ECE) by +37% (0.142 &rarr; 0.089) with residual outlier confidence auditing.</li>
+          <li><strong>Spatial CNN (8-Block ResNet):</strong> +1.4 dB PSNR (24.8 &rarr; 26.2 dB) and +0.088 AUROC (0.761 &rarr; 0.849), preventing discriminator gradients from distorting visual filters.</li>
+          <li><strong>Sequential RNN (4-Layer Bi-GRU):</strong> +18.7% horizon stability (MSE 0.384 &rarr; 0.312) and 0.861 AUROC on dynamic drift anomaly detection.</li>
+          <li><strong>Attentional Transformer (SmolLM-135M):</strong> 85.6% factual consistency accuracy and 0.818 AUROC vs. 0.612 monolithic baseline—with 0 added parameters and 50% VRAM savings.</li>
+        </ul>
+      </section>
+
+      <!-- Bottom Navigation -->
+      <div class="cs-footer-nav">
+        <a href="index.html" class="btn btn--ghost btn--sm">
+          &larr; All Research
+        </a>
+        <a href="../projects/index.html" class="btn btn--primary btn--sm">
+          All Projects &rarr;
+        </a>
+      </div>
+    </article>
+
+    <footer class="footer">
+      <p>Built by Arav &mdash; <span id="year"></span></p>
+    </footer>
+  </main>
+
+  <script src="../script.js"></script>
+</body>
+</html>
