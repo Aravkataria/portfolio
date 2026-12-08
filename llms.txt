@@ -1,23 +1,41 @@
-# Arav — Developer Portfolio
+# Arav Kataria — Developer & Systems Engineer Portfolio
 
-> Personal portfolio site for Arav, a developer building independent projects across AI/ML, embedded systems, and dev tooling — ground-up, hands-on, no shortcuts. Static single-page site (HTML/CSS/JS, no framework), deployed via GitHub Pages at https://aravkataria.github.io/portfolio/.
+> Personal portfolio and research site for Arav Kataria, a developer and systems engineer building independent projects across AI/ML, neural architecture research, cybersecurity reasoning, embedded systems, and dev tooling — ground-up, hands-on, no shortcuts. Multi-page static site (HTML/CSS/JS, no framework), deployed via GitHub Pages at https://aravkataria.github.io/portfolio/.
 
-Arav's focus areas: AI / ML, embedded systems, dev tooling. Approach: ground-up, hands-on experimentation rather than relying on existing libraries or APIs where the underlying mechanics are the point. Currently fine-tuning and optimizing domain-specific AI models.
+Arav's focus areas: AI/ML systems, neural architecture research, model evaluation, cybersecurity reasoning, and embedded systems. Approach: first-principles engineering rather than wrapping APIs where the underlying mechanics matter.
 
 ## Site structure
 
-- [index.html](index.html): Page markup — hero/intro, about, projects grid, skills cloud, contact form, and a project-detail overlay populated from script.js
-- [script.js](script.js): All content lives here as data — `PROJECTS` array (name, description, tags, links, and detailed what/why/how/contribution/results for each project) and `SKILLS` array, plus rendering logic and an ink-in-water canvas background animation
-- [style.css](style.css): All styling, including light/dark theme variables
+- [index.html](https://aravkataria.github.io/portfolio/index.html): Home page — hero/intro, `01 / about`, `02 / projects` (featured 4), `03 / research`, `04 / skills`, and `05 / contact`
+- [projects/index.html](https://aravkataria.github.io/portfolio/projects/index.html): Complete catalog of engineering projects
+- [research/index.html](https://aravkataria.github.io/portfolio/research/index.html): Publications and preprints catalog
+- [projects/*.html](https://aravkataria.github.io/portfolio/projects/vajra.html): Dedicated case studies (`vajra.html`, `arch-ai-tex.html`, `lumidesk.html`, `pyramid-compression.html`, `gan-loss-landscape.html`)
+- [research/bicameral-networks.html](https://aravkataria.github.io/portfolio/research/bicameral-networks.html): Dedicated research case study for Bicameral Networks
+- [script.js](https://aravkataria.github.io/portfolio/script.js): Project catalog data, skills list, interactive WebGL fluid background simulation, theme state, and navigation logic
+- [style.css](https://aravkataria.github.io/portfolio/style.css): Frosted-glass layout styling and light/dark theme variables
+
+## Research & Publications
+
+- [Bicameral Networks: Hemispheric Depth Lateralization Across the Deep Learning Canon](https://zenodo.org/records/24899146) (Zenodo Preprint, 2026): Functional depth lateralization with a gradient-isolated Digital Corpus Callosum firewall enabling a single neural backbone to house both a generative producer and an internal auditor with zero added parameters and 50% VRAM savings across MLP, CNN, RNN, and Transformer architectures.
+  - Case Study: https://aravkataria.github.io/portfolio/research/bicameral-networks.html
+  - Code: https://github.com/Aravkataria/Bicameral-Network
 
 ## Projects featured
 
-- [Arch-Ai-Tex](https://github.com/Aravkataria/Arch-Ai-Tex): AI-powered floor-plan generation combining GAN-based image generation, Random Forest layout optimization, semantic segmentation, and real-time room measurement via Arduino + ESP32 sensors. Demo: https://aravkataria.github.io/Arch-Ai-Tex/
-- [LumiDesk](https://github.com/Aravkataria/LumiDesk): ESP32 + OLED desktop media display that reads Windows' system-wide media sessions (no streaming-service API/OAuth dependency) — synced lyrics, weather, notifications, volume control, and a desktop launcher
-- [Pyramid Compress](https://github.com/Aravkataria/pyramid-compression): Image compression built from raw pixel operations — recursive pyramid downsampling, nearest-neighbor/bilinear reconstruction, PSNR quality analysis. Python CLI + a fully client-side browser implementation. Demo: https://aravkataria.github.io/pyramid-compression/
-- [GAN Loss Landscape](https://github.com/Aravkataria/GAN-loss-landscape-visualization): Research tool visualizing a trained GAN's optimization geometry by perturbing parameters along random directions and plotting Generator loss across a configurable grid (1D/2D/3D visualizations, PLY mesh export)
+- [VAJRA](https://github.com/Aravkataria/VAJRA): Evidence-driven autonomous cyber-reasoning and software repair system combining a 3-tier independent AI architecture, multithreaded Rust core engine (`vajra-core`), and 7-stage formal SMT constraint verification matrix.
+  - Case Study: https://aravkataria.github.io/portfolio/projects/vajra.html | Demo: https://aravkataria.github.io/VAJRA/
+- [Arch-Ai-Tex](https://github.com/Aravkataria/Arch-Ai-Tex): Multi-stage GAN and Random Forest floor-plan generation pipeline with semantic segmentation and real-time physical room measurement via Arduino + ESP32 sensors (3rd Prize, Science Exhibition — Emerging Technology).
+  - Case Study: https://aravkataria.github.io/portfolio/projects/arch-ai-tex.html | Demo: https://aravkataria.github.io/Arch-Ai-Tex/
+- [LumiDesk](https://github.com/Aravkataria/LumiDesk): ESP32 + OLED desktop media display that reads Windows' system-wide media sessions (GSMTC) via FastAPI without streaming-service API dependencies — synced lyrics, weather, notifications, volume control, and desktop launcher.
+  - Case Study: https://aravkataria.github.io/portfolio/projects/lumidesk.html
+- [Pyramid Compress](https://github.com/Aravkataria/pyramid-compression): Image compression built from raw pixel operations — recursive pyramid downsampling, nearest-neighbor/bilinear reconstruction, and PSNR quality analysis. Python CLI + client-side browser implementation.
+  - Case Study: https://aravkataria.github.io/portfolio/projects/pyramid-compression.html | Demo: https://aravkataria.github.io/pyramid-compression/
+- [GAN Loss Landscape](https://github.com/Aravkataria/GAN-loss-landscape-visualization): Research tool visualizing a trained GAN's optimization geometry by perturbing parameters along random directions and plotting Generator loss across a configurable grid (1D/2D/3D visualizations, PLY mesh export).
+  - Case Study: https://aravkataria.github.io/portfolio/projects/gan-loss-landscape.html
 
 ## Contact
 
+- Portfolio: https://aravkataria.github.io/portfolio/
 - GitHub: https://github.com/Aravkataria
 - LinkedIn: https://www.linkedin.com/in/arav-kataria-59512b423/
+- Email: aravkataria2009@gmail.com
