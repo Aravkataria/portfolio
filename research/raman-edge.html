@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Raman-Edge Case Study — Arav Kataria</title>
+<meta name="description" content="Raman-Edge: Embedded In-Situ Mineral Raman Spectroscopy via Boundary-Aligned INT8 1D-CNNs on Resource-Constrained Microcontrollers — ChemRxiv preprint and ESP32 firmware by Arav Kataria." />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../style.css" />
+
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("theme");
+      var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      if (theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    } catch (err) {
+      console.error("[portfolio] theme init failed:", err);
+    }
+  })();
+</script>
+</head>
+<body>
+
+  <!-- ============ INK-IN-WATER PAINT BACKGROUND ============ -->
+  <canvas id="paintCanvas" class="paint-canvas" aria-hidden="true"></canvas>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <a href="../index.html" class="brand">Arav<span class="brand-dot">.</span></a>
+    <ul class="topbar-nav">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../projects/index.html">Projects</a></li>
+      <li><a href="index.html" class="is-active">Research</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <div class="topbar-actions">
+      <a class="topbar-cta" href="https://github.com/Aravkataria/Raman-Edge" target="_blank" rel="noopener">
+        <span>View GitHub</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+        <span class="theme-toggle-label label-light">Light</span>
+        <span class="theme-toggle-label label-dark">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <article class="section case-study-hero">
+      <div class="breadcrumb-nav">
+        <a href="index.html" class="breadcrumb-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Back to Research
+        </a>
+      </div>
+
+      <p class="section-label">02 / Preprint &middot; ChemRxiv 2026</p>
+      <h1 class="section-title" style="font-size: clamp(2.2rem, 5.5vw, 3.4rem); margin-bottom: 12px;">
+        Raman-Edge
+      </h1>
+      <p class="hero-sub" style="font-size: 1.15rem; max-width: 720px; margin-bottom: 20px;">
+        Embedded In-Situ Mineral Raman Spectroscopy via Boundary-Aligned INT8 1D-CNNs on Resource-Constrained Microcontrollers.
+      </p>
+
+      <div class="cs-header-meta">
+        <span class="project-status" data-status="research">
+          <span class="project-status-dot"></span>Preprint &middot; ChemRxiv
+        </span>
+        <span class="project-visitors">Dec 2026</span>
+        <div class="project-tags">
+          <span>TinyML</span>
+          <span>ESP32</span>
+          <span>INT8 Quantization</span>
+          <span>1D-CNN</span>
+          <span>Chemometrics</span>
+        </div>
+      </div>
+
+      <div class="cs-hero-actions">
+        <a href="https://doi.org/10.26434/chemrxiv.15013596/v1" target="_blank" rel="noopener" class="btn btn--primary btn--sm">
+          Read Paper (ChemRxiv)
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="https://github.com/Aravkataria/Raman-Edge" target="_blank" rel="noopener" class="btn btn--ghost btn--sm">
+          View on GitHub
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <!-- Content Sections -->
+      <section class="cs-section">
+        <h2 class="cs-section-title">What It Is</h2>
+        <div class="cs-prose">
+          <p>
+            Raman-Edge is an end-to-end TinyML and embedded chemometric pipeline that performs 100% offline, real-time Raman chemical identification across 63 certified mineral species directly on an ESP32 microcontroller (Xtensa LX6 @ 240 MHz), verified end-to-end via live hardware-in-the-loop (HIL) UART testing on physical silicon.
+          </p>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2 class="cs-section-title">Why It Was Built</h2>
+        <div class="cs-prose">
+          <p>
+            Conventional Raman identification pipelines depend on workstation CPUs, cloud APIs, or memory-heavy k-NN spectral libraries whose Flash footprint scales linearly with database size (<em>O(N)</em>), quickly overflowing embedded partitions. Meanwhile, real-world field spectra suffer from cosmic-ray spikes, severe fluorescence baselines, photon shot noise, and thermal wavenumber drift.
+          </p>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2 class="cs-section-title">4-Stage Embedded DSP &amp; INT8 Pipeline</h2>
+        <div class="pd-flow" style="max-width: 520px; margin: 24px auto;">
+          <div class="pd-flow-step">1. Cosmic Ray Despiking: Whitaker-Hayes Modified Z-Score (1.02 ms on silicon)</div>
+          <div class="pd-flow-arrow" aria-hidden="true">↓</div>
+          <div class="pd-flow-step">2. Fluorescence Baseline Removal: 5th-Order ModPoly, 10 Iterations (3.70 ms)</div>
+          <div class="pd-flow-arrow" aria-hidden="true">↓</div>
+          <div class="pd-flow-step">3. Denoising &amp; Quantization: Savitzky-Golay (W=11, P=3) + [0, 127] INT8 Scaling (1.35 ms)</div>
+          <div class="pd-flow-arrow" aria-hidden="true">↓</div>
+          <div class="pd-flow-step">4. Fixed-Point INT8 1D-CNN: 3 Conv1D + 2 Dense Layers, 57.48 KB Weights (27.46 ms)</div>
+          <div class="pd-flow-arrow" aria-hidden="true">↓</div>
+          <div class="pd-flow-step">5. On-Chip Output: Top-1 / Top-3 Mineral ID in 33.52 ms E2E (29.8 scans/s, 8.63 mJ/scan)</div>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2 class="cs-section-title">Hardware &amp; Empirical Highlights</h2>
+        <ul class="cs-key-points">
+          <li><strong>Physical ESP32 Silicon HIL Verification:</strong> Streaming 150 raw held-out spectra over USB UART achieved <strong>87.33% Top-1</strong> (131/150) and <strong>94.67% Top-3</strong> hardware accuracy at 33.62 &plusmn; 0.39 ms/scan with <strong>100% bit-exact agreement</strong> (150/150) against the C++ fixed-point emulator.</li>
+          <li><strong>High-Fidelity INT8 Quantization Parity:</strong> 97.33% concordance (146/150) and 0.9999 mean logit cosine similarity compared to Float32 ONNX (88.00% Top-1, McNemar p = 1.0000).</li>
+          <li><strong>Tiny Constant Memory Footprint:</strong> Fits 63 classes into <strong>57.48 KB</strong> Flash weights (vs. 1,154.11 KB for INT8 Cosine KNN) and <strong>22.55 KB</strong> static DSP + CNN activation buffers with zero dynamic heap allocation.</li>
+          <li><strong>Low-Photon Shot Noise Resilience:</strong> Outperforms classical and physics-augmented SVMs across the full Poisson shot-noise sweep (76.67% vs. 73.33% at 100 photons) alongside 5-fold zero-leakage specimen-grouped cross-validation across 860 clusters.</li>
+        </ul>
+      </section>
+
+      <!-- Bottom Navigation -->
+      <div class="cs-footer-nav">
+        <a href="bicameral-networks.html" class="btn btn--ghost btn--sm">
+          &larr; Previous: Bicameral Networks
+        </a>
+        <a href="index.html" class="btn btn--primary btn--sm">
+          All Research &rarr;
+        </a>
+      </div>
+    </article>
+
+    <footer class="footer">
+      <p>Built by Arav &mdash; <span id="year"></span></p>
+    </footer>
+  </main>
+
+  <script src="../script.js"></script>
+</body>
+</html>

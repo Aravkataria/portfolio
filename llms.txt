@@ -11,6 +11,7 @@ Arav's focus areas: AI/ML systems, neural architecture research, model evaluatio
 - [research/index.html](https://aravkataria.github.io/portfolio/research/index.html): Publications and preprints catalog
 - [projects/*.html](https://aravkataria.github.io/portfolio/projects/vajra.html): Dedicated case studies (`vajra.html`, `arch-ai-tex.html`, `lumidesk.html`, `pyramid-compression.html`, `gan-loss-landscape.html`)
 - [research/bicameral-networks.html](https://aravkataria.github.io/portfolio/research/bicameral-networks.html): Dedicated research case study for Bicameral Networks
+- [research/raman-edge.html](https://aravkataria.github.io/portfolio/research/raman-edge.html): Dedicated research case study for Raman-Edge
 - [script.js](https://aravkataria.github.io/portfolio/script.js): Project catalog data, skills list, interactive WebGL fluid background simulation, theme state, and navigation logic
 - [style.css](https://aravkataria.github.io/portfolio/style.css): Frosted-glass layout styling and light/dark theme variables
 
@@ -19,6 +20,9 @@ Arav's focus areas: AI/ML systems, neural architecture research, model evaluatio
 - [Bicameral Networks: Hemispheric Depth Lateralization Across the Deep Learning Canon](https://zenodo.org/records/24899146) (Zenodo Preprint, 2026): Functional depth lateralization with a gradient-isolated Digital Corpus Callosum firewall enabling a single neural backbone to house both a generative producer and an internal auditor with zero added parameters and 50% VRAM savings across MLP, CNN, RNN, and Transformer architectures.
   - Case Study: https://aravkataria.github.io/portfolio/research/bicameral-networks.html
   - Code: https://github.com/Aravkataria/Bicameral-Network
+- [Raman-Edge: Embedded In-Situ Mineral Raman Spectroscopy via Boundary-Aligned INT8 1D-CNNs on Resource-Constrained Microcontrollers](https://doi.org/10.26434/chemrxiv.15013596/v1) (ChemRxiv / ACS Preprint, Dec 2026): 100% offline 4-stage embedded DSP + fixed-point INT8 1D-CNN executing in 33.52 ms end-to-end on physical ESP32 silicon across 63 mineral species (87.33% Top-1, 94.67% Top-3 hardware accuracy, 57.48 KB weights).
+  - Case Study: https://aravkataria.github.io/portfolio/research/raman-edge.html
+  - Code: https://github.com/Aravkataria/Raman-Edge
 
 ## Projects featured
 
