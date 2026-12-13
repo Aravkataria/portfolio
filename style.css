@@ -1158,6 +1158,8 @@ button:focus-visible {
   margin-top: 36px;
   display: flex;
   justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 .project-card-actions {
   display: flex;

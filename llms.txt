@@ -41,5 +41,6 @@ Arav's focus areas: AI/ML systems, neural architecture research, model evaluatio
 
 - Portfolio: https://aravkataria.github.io/portfolio/
 - GitHub: https://github.com/Aravkataria
+- Google Scholar: https://scholar.google.com/citations?user=YB6aRRAAAAAJ&hl=en
 - LinkedIn: https://www.linkedin.com/in/arav-kataria-59512b423/
 - Email: aravkataria2009@gmail.com

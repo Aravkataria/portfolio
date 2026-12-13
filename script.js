@@ -2,6 +2,7 @@ const PROFILE = {
   email: "aravkataria2009@gmail.com",          
   linkedin: "https://www.linkedin.com/in/arav-kataria-59512b423/", 
   github: "https://github.com/Aravkataria",
+  scholar: "https://scholar.google.com/citations?user=YB6aRRAAAAAJ&hl=en",
 };
 
 const PROJECTS = [
@@ -330,6 +331,16 @@ function wireProfileLinks() {
   githubEls.forEach((el) => {
     if (!el) return;
     el.href = PROFILE.github;
+  });
+
+  const scholarEls = [
+    document.getElementById("scholarLink"),
+    document.getElementById("contactScholar"),
+    document.getElementById("researchScholarBtn"),
+  ];
+  scholarEls.forEach((el) => {
+    if (!el || !PROFILE.scholar) return;
+    el.href = PROFILE.scholar;
   });
 }
 
